@@ -1,0 +1,22 @@
+/* Calendario de la pantalla de reserva. Colores de estado de la guía de estilo (F4B). */
+#tabla-calendario { table-layout: fixed; }
+#tabla-calendario th, #tabla-calendario td { text-align: center; padding: .35rem .1rem; }
+#tabla-calendario td span { display: block; line-height: 1.2; }
+#tabla-calendario .numero { font-weight: 600; }
+#tabla-calendario .palabra { font-size: .7rem; }
+
+#tabla-calendario td.disponible { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+#tabla-calendario td.parcial    { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+#tabla-calendario td.completo   { background: var(--bs-info-bg-subtle);    color: var(--bs-info-text-emphasis); }
+#tabla-calendario td.no-disponible {
+  background: repeating-linear-gradient(45deg, #E6E8EB, #E6E8EB 6px, #F1F2F4 6px, #F1F2F4 12px);
+  color: var(--bs-secondary-text-emphasis);
+}
+#tabla-calendario td.fuera-mes { background: #FFFFFF; color: #8A8A8A; font-style: italic; }
+
+#tabla-calendario td[data-fecha] { cursor: not-allowed; }
+#tabla-calendario td.reservable  { cursor: pointer; }
+
+#tabla-calendario td.hoy .numero { text-decoration: underline; text-decoration-thickness: 3px; }
+#tabla-calendario td.resaltado    { background: #111111; color: #FFFFFF; }
+#tabla-calendario td.seleccionado { background: #C8102E; color: #FFFFFF; }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Necesario para que el diseño se adapte al móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar | SedeComún</title>
+  <link rel="icon" href="img/logo.svg">
+  <!-- Primero Bootstrap y después mis estilos, para que los míos manden -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/calendario.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable p-2" href="#contenido">Saltar al contenido</a>
+
+  <!-- MENÚ: por debajo de 992px (lg) se pliega en el botón de las tres rayas -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo.svg" alt="" width="34" height="34"> SedeComún
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="recursos.html">Espacios y material</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" aria-current="page" href="reserva.html">Reservar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="recursos.html">Espacios y material</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Reservar</li>
+        </ol>
+      </nav>
+
+    <h1>Nueva reserva</h1>
+    <p>Elige qué necesitas y qué día. Los campos con * son obligatorios.</p>
+
+    <div class="row g-4">
+      <!-- Formulario: ocupa todo el ancho en móvil y 5 de 12 columnas en escritorio -->
+      <div class="col-lg-5">
+        <form class="card card-body bg-white">
+          <div class="mb-3">
+            <label for="recurso" class="form-label fw-semibold">Recurso *</label>
+            <select id="recurso" class="form-select bg-white" required>
+              <option value="">Selecciona una opción</option>
+              <optgroup label="Espacios (cargo sindical)">
+                <option selected>Sala de asambleas / formación</option><option>Sala de reuniones 1</option><option>Sala de reuniones 2</option>
+              </optgroup>
+              <optgroup label="Material (cargo sindical)"><option>Proyector portátil</option><option>Megáfono</option></optgroup>
+              <optgroup label="Solo gabinete jurídico"><option>Despacho de atención</option></optgroup>
+              <optgroup label="Citas (afiliación)"><option>Cita con el gabinete jurídico</option></optgroup>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="fecha" class="form-label fw-semibold">Fecha *</label>
+            <input type="date" id="fecha" class="form-control bg-white" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label for="desde" class="form-label fw-semibold">Desde *</label><input type="time" id="desde" class="form-control bg-white" required></div>
+            <div class="col-6"><label for="hasta" class="form-label fw-semibold">Hasta *</label><input type="time" id="hasta" class="form-control bg-white" required></div>
+          </div>
+          <div class="mb-3">
+            <label for="asistentes" class="form-label fw-semibold">Número de asistentes</label>
+            <input type="number" id="asistentes" class="form-control bg-white" min="1">
+          </div>
+          <div class="mb-3">
+            <label for="motivo" class="form-label fw-semibold">Motivo</label>
+            <textarea id="motivo" class="form-control bg-white" rows="2" aria-describedby="ayuda-motivo"></textarea>
+            <div id="ayuda-motivo" class="form-text">No escribas nombres ni datos personales.</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary">Confirmar reserva</button>
+            <button type="reset" class="btn btn-outline-primary">Borrar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="card card-body h-100 bg-white" aria-labelledby="t-cal">
+          <h2 id="t-cal" class="h5">Disponibilidad: sala de asambleas / formación</h2>
+
+          <!-- CALENDARIO: los días los genera js/calendario.js -->
+          <div id="calendario">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <button type="button" id="mes-anterior" class="btn btn-outline-primary" aria-label="Mes anterior">&larr;</button>
+              <select id="selector-mes" class="form-select w-auto" aria-label="Mes"></select>
+              <select id="selector-anio" class="form-select w-auto" aria-label="Año"></select>
+              <button type="button" id="mes-siguiente" class="btn btn-outline-primary" aria-label="Mes siguiente">&rarr;</button>
+              <button type="button" id="boton-hoy" class="btn btn-outline-primary">Hoy</button>
+            </div>
+
+            <table id="tabla-calendario" class="table table-bordered mb-2">
+              <thead>
+                <tr><th id="titulo-mes" colspan="7" class="h5" aria-live="polite"></th></tr>
+                <tr>
+                  <th scope="col">Lun</th><th scope="col">Mar</th><th scope="col">Mié</th><th scope="col">Jue</th>
+                  <th scope="col">Vie</th><th scope="col">Sáb</th><th scope="col">Dom</th>
+                </tr>
+              </thead>
+              <tbody id="dias"></tbody>
+            </table>
+          </div>
+
+          <ul class="list-inline mb-2" aria-label="Leyenda de estados">
+            <li class="list-inline-item"><span class="badge bg-success-subtle text-success-emphasis">✓ Libre</span></li>
+            <li class="list-inline-item"><span class="badge bg-warning-subtle text-warning-emphasis">◐ Parcial: quedan franjas</span></li>
+            <li class="list-inline-item"><span class="badge bg-info-subtle text-info-emphasis">● Lleno: completo</span></li>
+            <li class="list-inline-item"><span class="badge bg-secondary-subtle text-secondary-emphasis">✕ Cerrado o pasado: no disponible</span></li>
+          </ul>
+
+          <div id="aviso" class="alert alert-danger d-none" role="status"></div>
+          <div id="detalle" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- PIE: tres columnas en escritorio, una debajo de otra en móvil -->
+  <footer id="contacto" class="bg-dark text-white mt-auto pt-4 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="d-flex align-items-center gap-2 fw-semibold mb-2"><img src="img/logo.svg" alt="" width="28" height="28"> SedeComún</p>
+          <p class="small mb-0">Reservas de espacios y material de una sede sindical compartida, y citas con su gabinete jurídico.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="h6">Enlaces</h2>
+          <ul class="list-unstyled small mb-0">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="recursos.html">Espacios y material</a></li>
+            <li><a class="link-light" href="reserva.html">Reservar</a></li>
+            <li><a class="link-light" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <h2 class="h6">Contacto</h2>
+          <p class="small mb-2">sede@sedecomun.example</p>
+          <!-- Redes: enlaces de ejemplo, todos con iconos de Bootstrap Icons -->
+          <div class="d-flex gap-3 fs-4">
+            <a class="link-light" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="small mb-0">Prototipo del Proyecto Intermodular, 2.º DAW. Karen Gineth Becerra Montaño.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap (menú) y después mi calendario -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/datos-prueba.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/delegacion_eventos.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Guía de estilo de SedeComún aplicada sobre Bootstrap 5.
+   Casi todo consiste en cambiar variables de Bootstrap (las que empiezan por --bs-). */
+
+/* 1. Tipografías guardadas en /fonts para que funcionen sin conexión */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage"; font-weight: 600; src: url("../fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage"; font-weight: 700; src: url("../fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
+
+/* 2. Colores y fuente generales */
+:root {
+  --bs-primary: #C8102E;
+  --bs-primary-rgb: 200, 16, 46;
+  --bs-dark-rgb: 17, 17, 17;
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-color: #222222;
+  --bs-border-radius: .5rem;
+  --bs-body-bg: #F5F5F5;
+  --bs-secondary-color: #4A4A4A;
+  --bs-border-color: #D0D0D0;
+  /* Estados de una reserva: libre, pendiente, reservado y no disponible */
+  --bs-success-bg-subtle: #DDF3E7;    --bs-success-text-emphasis: #14683F;
+  --bs-warning-bg-subtle: #FCEBC8;    --bs-warning-text-emphasis: #7A4B00;
+  --bs-info-bg-subtle: #DCE8FB;       --bs-info-text-emphasis: #1B4FA8;
+  --bs-secondary-bg-subtle: #E6E8EB;  --bs-secondary-text-emphasis: #4A5560;
+  --bs-link-color: #C8102E;
+  --bs-link-color-rgb: 200, 16, 46;
+  --bs-link-hover-color: #9E0C24;
+  --bs-link-hover-color-rgb: 158, 12, 36;
+}
+h1, h2, h3, .navbar-brand { font-family: "Bricolage", system-ui, sans-serif; font-weight: 600; }
+h1, .navbar-brand { font-weight: 700; }   /* tamaños de la guía: H1 40px, H2 28px, H3 20px (.h3 y .h5 de Bootstrap) */
+
+/* 3. Botones, como en la guía de estilo de Figma */
+.btn { --bs-btn-border-radius: .5rem; --bs-btn-font-weight: 600; }
+.btn-primary {
+  --bs-btn-bg: #C8102E;  --bs-btn-border-color: #C8102E;
+  --bs-btn-hover-bg: #9E0C24;  --bs-btn-hover-border-color: #9E0C24;
+  --bs-btn-active-bg: #9E0C24;  --bs-btn-active-border-color: #9E0C24;
+  --bs-btn-disabled-bg: #D0D0D0;  --bs-btn-disabled-border-color: #D0D0D0;
+  --bs-btn-disabled-color: #4A4A4A;  --bs-btn-disabled-opacity: 1;
+}
+.btn-outline-primary {
+  --bs-btn-color: #C8102E;  --bs-btn-border-color: #C8102E;
+  --bs-btn-bg: #FFFFFF;
+  --bs-btn-hover-bg: #C8102E;  --bs-btn-hover-border-color: #C8102E;
+  --bs-btn-active-bg: #9E0C24;  --bs-btn-active-border-color: #9E0C24;
+}
+
+/* 4. Menú, formularios y paginación */
+.navbar-light { --bs-navbar-brand-color: #C8102E; --bs-navbar-brand-hover-color: #9E0C24;
+                --bs-navbar-color: #4A4A4A; --bs-navbar-hover-color: #9E0C24; --bs-navbar-active-color: #C8102E; }
+.form-control:focus, .form-select:focus { border-color: #C8102E; box-shadow: 0 0 0 .25rem rgba(200, 16, 46, .25); }
+.pagination {
+  --bs-pagination-active-bg: #C8102E;
+  --bs-pagination-active-border-color: #C8102E;
+  --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(200, 16, 46, .25);
+}

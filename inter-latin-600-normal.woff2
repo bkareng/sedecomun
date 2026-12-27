@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- El diseño se adapta al móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | SedeComún</title>
+  <link rel="icon" href="img/logo.svg">
+  <!-- Primero Bootstrap y después mis estilos -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable p-2" href="#contenido">Saltar al contenido</a>
+
+  <!-- MENÚ: por debajo de 992px (lg) se pliega en el botón de las tres rayas -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo.svg" alt="" width="34" height="34"> SedeComún
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active fw-semibold" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="recursos.html">Espacios y material</a></li>
+          <li class="nav-item"><a class="nav-link" href="reserva.html">Reservar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+
+    <!-- Dos columnas a partir de 992px: texto (5 de 12) y carrusel (7 de 12) -->
+    <section class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <h1>Las salas de la sede, sin tener que preguntar por WhatsApp</h1>
+        <p>SedeComún reúne en un mismo sitio la reserva de salas y material de una sede sindical compartida. Puedes ver qué está libre antes de pedirlo y se evitan las reservas duplicadas.</p>
+        <p>También sirve para pedir cita con el gabinete jurídico.</p>
+        <a class="btn btn-primary me-2 mb-2" href="reserva.html">Hacer una reserva</a>
+        <a class="btn btn-outline-primary mb-2" href="recursos.html">Ver los espacios</a>
+      </div>
+      <div class="col-lg-7">
+        <div id="carrusel" class="carousel carousel-dark slide border" aria-label="Espacios de la sede">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="img/asambleas.svg" class="d-block w-100" alt="Plano: Sala de asambleas / formación">
+              <div class="bg-white p-3 border-top">
+                <h3 class="h5 mb-1">Sala de asambleas / formación</h3>
+                <p class="mb-0 small">Para asambleas y cursos. Aforo: 40.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/reuniones1.svg" class="d-block w-100" alt="Plano: Sala de reuniones 1">
+              <div class="bg-white p-3 border-top">
+                <h3 class="h5 mb-1">Sala de reuniones 1</h3>
+                <p class="mb-0 small">Para reuniones de equipo. Aforo: 10.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/reuniones1.svg" class="d-block w-100" alt="Plano: Sala de reuniones 2">
+              <div class="bg-white p-3 border-top">
+                <h3 class="h5 mb-1">Sala de reuniones 2</h3>
+                <p class="mb-0 small">Para reuniones pequeñas. Aforo: 6.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev align-items-start pt-5" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon mt-5" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next align-items-start pt-5" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+            <span class="carousel-control-next-icon mt-5" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="h3">Qué puede hacer cada persona</h2>
+      <!-- table-responsive permite deslizar la tabla si no cabe -->
+      <div class="table-responsive">
+        <table class="table table-bordered bg-white align-middle">
+          <thead class="table-dark"><tr><th scope="col">Si eres…</th><th scope="col">Puedes…</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Persona afiliada</th><td>Pedir cita con el gabinete jurídico y consultar tus citas.</td></tr>
+            <tr><th scope="row">Delegada, delegado o secretaría</th><td>Además, reservar salas y material.</td></tr>
+            <tr><th scope="row">Gabinete jurídico</th><td>Ver su agenda, gestionar las citas y reservar el despacho de atención.</td></tr>
+            <tr><th scope="row">Gestión del local</th><td>Dar de alta espacios y material, y verificar la afiliación.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-4">
+      <h2 class="h3">Cómo se reserva</h2>
+      <ol class="list-group list-group-numbered list-group-horizontal-md">
+        <li class="list-group-item flex-fill">Entra con tu cuenta.</li>
+        <li class="list-group-item flex-fill">Elige el espacio y el día.</li>
+        <li class="list-group-item flex-fill">Indica la hora y confirma.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- PIE: tres columnas en escritorio, una debajo de otra en móvil -->
+  <footer id="contacto" class="bg-dark text-white mt-auto pt-4 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="d-flex align-items-center gap-2 fw-semibold mb-2"><img src="img/logo.svg" alt="" width="28" height="28"> SedeComún</p>
+          <p class="small mb-0">Reservas de espacios y material de una sede sindical compartida, y citas con su gabinete jurídico.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="h6">Enlaces</h2>
+          <ul class="list-unstyled small mb-0">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="recursos.html">Espacios y material</a></li>
+            <li><a class="link-light" href="reserva.html">Reservar</a></li>
+            <li><a class="link-light" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <h2 class="h6">Contacto</h2>
+          <p class="small mb-2">sede@sedecomun.example</p>
+          <!-- Redes: enlaces de ejemplo, todos con iconos de Bootstrap Icons -->
+          <div class="d-flex gap-3 fs-4">
+            <a class="link-light" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="small mb-0">Prototipo del Proyecto Intermodular, 2.º DAW. Karen Gineth Becerra Montaño.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript propio de Bootstrap (menú y carrusel). No hay código mío. -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
