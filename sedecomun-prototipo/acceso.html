@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Necesario para que el diseño se adapte al móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | SedeComún</title>
+  <link rel="icon" href="img/logo.svg">
+  <!-- Primero Bootstrap y después mis estilos, para que los míos manden -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable p-2" href="#contenido">Saltar al contenido</a>
+
+  <!-- MENÚ: por debajo de 992px (lg) se pliega en el botón de las tres rayas -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo.svg" alt="" width="34" height="34"> SedeComún
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="recursos.html">Espacios y material</a></li>
+          <li class="nav-item"><a class="nav-link" href="reserva.html">Reservar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" aria-current="page" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Iniciar sesión</li>
+        </ol>
+      </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-7 col-lg-5">
+        <h1>Iniciar sesión</h1>
+        <form class="card card-body bg-white">
+          <div class="mb-3">
+            <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+            <input type="email" id="correo" class="form-control bg-white" autocomplete="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="clave" class="form-label fw-semibold">Contraseña</label>
+            <input type="password" id="clave" class="form-control bg-white" autocomplete="current-password" required>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="recordar">
+            <label class="form-check-label" for="recordar">Recordarme en este equipo</label>
+          </div>
+          <button type="button" class="btn btn-primary">Entrar</button>
+        </form>
+        <p class="small mt-3">¿No tienes cuenta? La crea la gestión del local después de verificar tu afiliación.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- PIE: tres columnas en escritorio, una debajo de otra en móvil -->
+  <footer id="contacto" class="bg-dark text-white mt-auto pt-4 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="d-flex align-items-center gap-2 fw-semibold mb-2"><img src="img/logo.svg" alt="" width="28" height="28"> SedeComún</p>
+          <p class="small mb-0">Reservas de espacios y material de una sede sindical compartida, y citas con su gabinete jurídico.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="h6">Enlaces</h2>
+          <ul class="list-unstyled small mb-0">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="recursos.html">Espacios y material</a></li>
+            <li><a class="link-light" href="reserva.html">Reservar</a></li>
+            <li><a class="link-light" href="acceso.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <h2 class="h6">Contacto</h2>
+          <p class="small mb-2">sede@sedecomun.example</p>
+          <!-- Redes: enlaces de ejemplo, todos con iconos de Bootstrap Icons -->
+          <div class="d-flex gap-3 fs-4">
+            <a class="link-light" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a class="link-light" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="small mb-0">Prototipo del Proyecto Intermodular, 2.º DAW. Karen Gineth Becerra Montaño.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript propio de Bootstrap (menú y carrusel). No hay código mío. -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
